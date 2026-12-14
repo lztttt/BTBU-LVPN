@@ -30,3 +30,14 @@ official/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Android build artifacts & local SDK/signing
+android/.gradle/
+android/local.properties
+android/build/
+android/*/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
