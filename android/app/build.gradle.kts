@@ -53,7 +53,8 @@ android {
             // Null when there is no keystore.properties: the APK is then built unsigned rather
             // than the build failing, so cloning the repository is enough to compile it.
             signingConfig = signingConfigs.findByName("release")
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
