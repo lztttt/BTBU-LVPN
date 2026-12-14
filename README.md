@@ -1,20 +1,30 @@
 # BTBU-LVPN
 
-北京工商大学（BTBU）校园网 LVPN 极简客户端，基于 **Windows 原生 L2TP over IPsec** 协议实现，免安装 UniVPN 客户端，并将两步认证流程封装为简洁的桌面卡片与系统托盘工具。
+北京工商大学（BTBU）校园网 LVPN 极简客户端，基于 **L2TP over IPsec** 协议实现，免安装官方客户端，并将两步认证（统一身份认证 + 短信验证码）流程封装为简洁易用的客户端。
+
+目前提供 **Windows（Rust / Python）** 与 **Android** 多个平台分支：
 
 ---
 
-## 目录结构
+## 分支与版本导航
+
+| 平台 / 分支 | 技术栈 | 说明 | 分支链接 |
+|---|---|---|---|
+| **Windows（Rust，推荐）** | Rust + 纯 Win32 API | 无边框圆角卡片、系统托盘、`rasapi32.dll` 计时、DPAPI 加密，单文件约 `276 KB` | [`main`](https://github.com/lztttt/BTBU-LVPN/tree/main) |
+| **Windows（Python）** | Python + CustomTkinter | 轻量单文件脚本，现代桌面卡片与托盘驻留，方便直接运行与二次修改 | [`python`](https://github.com/lztttt/BTBU-LVPN/tree/python) |
+| **Android（Kotlin）** | Kotlin + Jetpack Compose + `VpnService` | 纯用户态 IKEv1 / IPsec ESP / L2TP / PPP 协议栈，适配 **Android 12+**（无需系统内置 L2TP，免 Root） | [`android`](https://github.com/lztttt/BTBU-LVPN/tree/android) |
+
+---
+
+## 目录结构（`main` 分支）
 
 ```text
 BTBU-LVPN/
-├── rust/                  # Rust + 纯 Win32 API 原生版本（推荐）
-│   ├── src/
-│   ├── assets/
-│   ├── Cargo.toml
-│   └── build.rs
-├── python/                # Python + CustomTkinter 版本（单文件脚本）
-    └── btbu_lvpn.pyw      
+└── rust/                  # Rust + 纯 Win32 API 原生版本（推荐）
+    ├── src/
+    ├── assets/
+    ├── Cargo.toml
+    └── build.rs
 ```
 
 ---
@@ -41,11 +51,20 @@ cargo build --release
 # 产物位于 rust/target/release/btbu-lvpn.exe
 ```
 
-### 3. 运行 Python 版
-需 Python 3.10+ 并安装 `customtkinter`：
+### 3. 运行 Python 版（[`python` 分支](https://github.com/lztttt/BTBU-LVPN/tree/python)）
+切换至 `python` 分支，需 Python 3.10+ 并安装 `customtkinter`：
 ```powershell
+git checkout python
 pip install customtkinter
 pythonw python/btbu_lvpn.pyw
+```
+
+### 4. 使用 Android 版（[`android` 分支](https://github.com/lztttt/BTBU-LVPN/tree/android)）
+切换至 `android` 分支（基于 [Flo354/L2TP-IPSec-VPN-for-Android](https://github.com/Flo354/L2TP-IPSec-VPN-for-Android) 二次开发，Android 12+ 可直接连接）：
+```powershell
+git checkout android
+cd android
+./gradlew :app:assembleDebug
 ```
 
 ---
