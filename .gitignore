@@ -1,0 +1,32 @@
+# Rust build artifacts
+rust/target/
+**/*.rs.bk
+
+# Compiled binaries (distribute via GitHub Releases)
+*.exe
+*.pdb
+*.res
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Official vendor installers & local runtime files
+official/
+*.zip
+*.tar.gz
+*.cms
+*.crl
+*.ini
+*.log
+*.ico
+!rust/assets/app.ico
+.btbu_lvpn.*
+.env
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
